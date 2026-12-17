@@ -41,7 +41,6 @@ async def button_prof(message: types.Message):
     user_id = message.from_user.id if message.from_user else "неизвестен"
     await message.answer(f"Статистика:\n\nID пользователя: {user_id}")
 
-
 @router.message(F.text == "О боте")
 async def button_settings(message: types.Message):
     main_kb = build_main_kb()
@@ -49,3 +48,8 @@ async def button_settings(message: types.Message):
         "О боте:\nЯ учебный бот, созданный dan7else\nГИТХАБ: github.com/dan7else",
         reply_markup=main_kb,
     )
+@router.message()
+async def unknown(message: types.Message):
+    main_kb = build_main_kb()
+    await message.answer("Неизвестная команда.", reply_markup=main_kb)
+
